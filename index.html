@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INOVARA Vending | Smart Automated Retail &amp; Food Service Machines</title>
+<meta name="description" content="INOVARA Smart Vending Solutions: eleven self-service machines for fresh juice, fries, pizza, protein shakes, coffee, cotton candy, popcorn and frozen yogurt. Based in Cairo and Hong Kong, shipping to all countries, with a 1-year warranty.">
+<meta name="theme-color" content="#2E0014">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="INOVARA Vending | Smart Automated Retail &amp; Food Service Machines">
+<meta property="og:description" content="Eleven self-service machines: juice, fries, pizza, protein shakes, coffee, cotton candy, popcorn and frozen yogurt. Cairo and Hong Kong, shipping to all countries.">
+<style>
+/* ===== Tokens (brand colors taken from the presentation theme) ===== */
+:root{
+  --ink:#2E0014; --plum:#5C1136; --berry:#8C1D4F; --rose:#E0457B; --gold:#D9A441;
+  --mist:#C9A3B4; --blush:#FBF1F5; --paper:#FFFFFF; --text:#3A2430; --muted:#6E5560;
+  --line:#EBD5DF; --radius:16px; --shadow:0 10px 30px rgba(46,0,20,.10);
+  --serif:Cambria,"Palatino Linotype",Georgia,serif;
+  --sans:Calibri,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);color:var(--ink);line-height:1.15}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+section{padding:96px 0}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--berry)}
+.sec-head{max-width:680px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.7rem);margin:10px 0 12px}
+.sec-head p{color:var(--muted)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--ink);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--rose);color:#fff}
+.btn-primary:hover{background:#c9356a;box-shadow:0 8px 20px rgba(224,69,123,.35)}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+/* ===== Header ===== */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(46,0,20,.96);backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{color:#fff;text-decoration:none;letter-spacing:.3em;font-weight:700;font-size:1rem}
+.logo span{font-weight:400;opacity:.65;margin-left:.6em}
+.nav ul{display:flex;gap:30px;list-style:none;padding:0}
+.nav a.l{color:#f3dde7;text-decoration:none;font-size:.95rem;font-weight:600;position:relative;padding:6px 0}
+.nav a.l::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--rose);transition:width .25s}
+.nav a.l:hover::after,.nav a.l.on::after{width:100%}
+.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:#fff;margin:5px auto;transition:.25s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ===== Hero ===== */
+.hero{background:radial-gradient(900px 500px at 85% 20%,rgba(140,29,79,.55),transparent 60%),var(--ink);color:#fff;padding:150px 0 100px;min-height:100svh;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{color:#fff;font-size:clamp(2.2rem,5.4vw,4rem);margin:16px 0 18px;text-transform:uppercase;letter-spacing:.02em}
+.hero p.lead{font-size:1.2rem;color:#e8cbd9;max-width:520px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 26px}
+.hero .loc{font-size:.9rem;color:var(--mist)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tiles a{aspect-ratio:1;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:grid;place-items:center;text-decoration:none;color:#fff;font-weight:700;font-size:1.15rem;transition:.25s;position:relative}
+.tiles a small{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7;font-weight:600}
+.tiles a:hover,.tiles a:focus-visible{background:var(--rose);transform:translateY(-4px)}
+.tiles a:nth-child(5){background:var(--rose)}
+
+/* ===== About ===== */
+.about{background:var(--paper)}
+.about .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px}
+.who{background:var(--ink);color:#f0d9e4;border-radius:var(--radius);padding:38px;box-shadow:var(--shadow)}
+.who h3{color:#fff;font-size:1.5rem;margin-bottom:16px}
+.who p+p{margin-top:14px}
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--blush);border-radius:var(--radius);padding:24px;transition:transform .25s,box-shadow .25s;border:1px solid transparent}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--line)}
+.ico{width:48px;height:48px;border-radius:12px;background:var(--berry);display:grid;place-items:center;margin-bottom:14px}
+.ico img{width:24px;height:24px}
+.card h3{font-size:1.1rem;margin-bottom:6px}
+.card p{font-size:.95rem;color:var(--muted)}
+
+/* ===== Range + filter ===== */
+.range{background:var(--blush)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--plum);padding:9px 18px;border-radius:999px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--berry)}
+.chip[aria-pressed=true]{background:var(--berry);border-color:var(--berry);color:#fff}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rcard{display:flex;align-items:center;gap:16px;background:#fff;border-radius:var(--radius);padding:14px 18px 14px 14px;text-decoration:none;border:1px solid var(--line);transition:.25s}
+.rcard:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--mist)}
+.rcard img{width:84px;height:84px;object-fit:contain;background:var(--blush);border-radius:12px;flex:none}
+.rcard .n{width:28px;height:28px;border-radius:50%;background:var(--berry);color:#fff;display:inline-grid;place-items:center;font-size:.8rem;font-weight:700;margin-right:6px}
+.rcard .cat{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--berry)}
+.rcard strong{display:block;font-family:var(--serif);color:var(--ink);font-size:1.05rem;line-height:1.25;margin-top:4px}
+
+/* ===== Product detail ===== */
+.products{padding-top:40px}
+.prod{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start;padding:64px 0;border-top:1px solid var(--line)}
+.prod[hidden]{display:none}
+.shot{position:sticky;top:96px;background:linear-gradient(160deg,var(--blush),#fff);border:2px dashed var(--mist);border-radius:22px;padding:22px}
+.shot img{width:100%;height:auto;max-height:640px;object-fit:contain;border-radius:12px;background:#fff}
+.prod .meta{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--berry)}
+.prod h3{font-size:clamp(1.7rem,3.2vw,2.3rem);margin:8px 0 10px}
+.prod .sum{color:var(--muted);font-size:1.08rem;margin-bottom:22px}
+.box{background:var(--blush);border-radius:14px;padding:22px 24px}
+.box h4{font-size:.75rem;letter-spacing:.16em;color:var(--berry);margin-bottom:10px}
+.box ul{padding-left:20px}
+.box li{margin:5px 0}
+.box li::marker{color:var(--rose)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.stat{background:var(--ink);border-radius:14px;padding:20px 22px;color:#f0d9e4}
+.stat b{display:block;font-family:var(--serif);color:#fff;font-size:2.1rem;line-height:1.1}
+.stat span{font-size:.88rem}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row dt{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--berry);padding-top:3px}
+.row dd{margin:0}
+
+/* ===== Services ===== */
+.services{background:var(--ink)}
+.services .sec-head h2{color:#fff}
+.services .sec-head p{color:#e0c3d1}
+.services .eyebrow{color:var(--gold)}
+.services .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.services .card h3{color:#fff}
+.services .card p{color:#e0c3d1}
+.services .card:hover{background:rgba(255,255,255,.1);border-color:var(--rose)}
+.services .ico{background:var(--rose)}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.note{margin-top:26px;color:var(--mist);font-size:.92rem}
+
+/* ===== FAQ-style details (scope of service) ===== */
+.accordion{margin-top:38px;display:grid;gap:12px}
+details{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;color:#e8cbd9}
+summary{cursor:pointer;padding:18px 22px;font-weight:700;color:#fff;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--rose);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 22px 20px}
+
+/* ===== Contact ===== */
+.contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.clist{display:grid;gap:14px}
+.citem{display:flex;gap:16px;align-items:center;background:var(--blush);padding:18px 20px;border-radius:14px;text-decoration:none;transition:.25s}
+a.citem:hover{transform:translateX(6px);box-shadow:var(--shadow)}
+.citem .ico{margin:0;flex:none}
+.citem small{display:block;font-size:.72rem;letter-spacing:.16em;font-weight:700;color:var(--berry);text-transform:uppercase}
+.citem strong{font-size:1.08rem;color:var(--ink);word-break:break-word}
+form{background:var(--ink);color:#f0d9e4;border-radius:var(--radius);padding:34px;box-shadow:var(--shadow)}
+form h3{color:#fff;font-size:1.6rem;margin-bottom:6px}
+form>p{margin-bottom:20px;color:#e0c3d1}
+label{display:block;font-size:.85rem;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font:inherit}
+select option{color:#000}
+input::placeholder,textarea::placeholder{color:#c9a3b4}
+.fbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+
+/* ===== Footer & misc ===== */
+footer{background:#1d000d;color:#c9a3b4;padding:34px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#top{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:0;background:var(--rose);color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s;z-index:40}
+#top.show{opacity:1;pointer-events:auto;transform:none}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition-duration:.01ms!important}}
+
+/* ===== Responsive ===== */
+@media (max-width:980px){
+  .hero .wrap,.about .grid,.contact .grid,.prod{grid-template-columns:1fr}
+  .tiles{max-width:420px}
+  .rgrid,.sgrid{grid-template-columns:repeat(2,1fr)}
+  .shot{position:static;max-width:460px}
+}
+@media (max-width:760px){
+  section{padding:70px 0}
+  .burger{display:block}
+  .nav ul{position:absolute;top:68px;left:0;right:0;background:var(--ink);flex-direction:column;gap:0;padding:8px 4%;display:none;box-shadow:0 14px 24px rgba(0,0,0,.3)}
+  .nav ul.open{display:flex}
+  .nav ul a{display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  header:has(.open){background:var(--ink)}
+  .feats,.rgrid,.sgrid{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:2px}
+  .hero{padding-top:120px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#home" aria-label="INOVARA Vending, home">INOVARA<span>VENDING</span></a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a class="l" href="#about">About</a></li>
+        <li><a class="l" href="#range">Our range</a></li>
+        <li><a class="l" href="#machines">Machines</a></li>
+        <li><a class="l" href="#services">Services</a></li>
+        <li><a class="l" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ===== HERO ===== -->
+<section class="hero" id="home" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Smart vending solutions</p>
+      <h1 id="h1">Inovara Smart Vending Solutions</h1>
+      <p class="lead">Innovative Automated Retail &amp; Food Service Machines</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#range">Explore the 11 machines</a>
+        <a class="btn btn-ghost" href="#contact">Request a quote</a>
+      </div>
+      <p class="loc">Cairo &nbsp;·&nbsp; Hong Kong &nbsp;·&nbsp; Shipping to all countries</p>
+    </div>
+    <nav class="tiles" id="tiles" aria-label="Jump to a machine"></nav>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about" aria-labelledby="h-about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Who we are</p>
+      <h2 id="h-about">Smart vending that sells around the clock</h2>
+    </div>
+    <div class="grid">
+      <div class="who reveal">
+        <h3>A specialised division of Inovara</h3>
+        <p>A specialised division owned and operated by Inovara.</p>
+        <p>Operating from Cairo and Hong Kong: supply chain, on-site deployment and point of sale after launch.</p>
+        <p>Full catalogue shipped to any country; full operation in Egypt.</p>
+      </div>
+      <div class="feats">
+        <article class="card reveal"><div class="ico"><img src="assets/ic-clock.png" alt="" width="24" height="24"></div><h3>Sell 24/7</h3><p>Around-the-clock sales with lower operating costs</p></article>
+        <article class="card reveal"><div class="ico"><img src="assets/ic-card.png" alt="" width="24" height="24"></div><h3>Card &amp; wallet payments</h3><p>Electronic payment is core; options vary by model</p></article>
+        <article class="card reveal"><div class="ico"><img src="assets/ic-chart.png" alt="" width="24" height="24"></div><h3>Live stock &amp; sales</h3><p>Real-time inventory, sales and fault alerts</p></article>
+        <article class="card reveal"><div class="ico"><img src="assets/ic-palette.png" alt="" width="24" height="24"></div><h3>Your brand</h3><p>Custom exterior and logo on selected models</p></article>
+        <article class="card reveal"><div class="ico"><img src="assets/ic-tools.png" alt="" width="24" height="24"></div><h3>Installation &amp; care</h3><p>Installation and maintenance in Egypt</p></article>
+        <article class="card reveal"><div class="ico"><img src="assets/ic-truck.png" alt="" width="24" height="24"></div><h3>Global shipping</h3><p>Full catalogue shipped to all countries</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RANGE ===== -->
+<section class="range" id="range" aria-labelledby="h-range">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">The catalogue</p>
+      <h2 id="h-range">Our range: 11 self-service machines</h2>
+      <p>Filter by category, then select a machine to jump to its full details.</p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter machines by category"></div>
+    <p class="sr" id="count" role="status" aria-live="polite" style="position:absolute;left:-999px"></p>
+    <div class="rgrid" id="rgrid"></div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="products" id="machines" aria-labelledby="h-mach">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Machine details</p>
+      <h2 id="h-mach">Every machine, in detail</h2>
+      <p>All figures are as published on the official product pages.</p>
+    </div>
+    <div id="prods"></div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="services" aria-labelledby="h-serv">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">What we take care of</p>
+      <h2 id="h-serv">From first consultation to ongoing support</h2>
+    </div>
+    <div class="sgrid">
+      <article class="card reveal"><div class="ico"><img src="assets/ic-cart.png" alt="" width="24" height="24"></div><h3>Machine Sales</h3><p>Juice, coffee, pizza, fries, protein shakes, cotton candy, popcorn and frozen yogurt. Commercial units with e-payment and a 1-year warranty.</p></article>
+      <article class="card reveal"><div class="ico"><img src="assets/ic-tools.png" alt="" width="24" height="24"></div><h3>Installation</h3><p>Technical installation is standard in Egypt contracts and available abroad where we keep a field team.</p></article>
+      <article class="card reveal"><div class="ico"><img src="assets/ic-wrench.png" alt="" width="24" height="24"></div><h3>Maintenance &amp; Support</h3><p>Periodic field maintenance in Egypt, and remote engineering for every machine, wherever shipped.</p></article>
+      <article class="card reveal"><div class="ico"><img src="assets/ic-gear.png" alt="" width="24" height="24"></div><h3>Spare Parts</h3><p>Parts for the units we sell, available in Egypt and in selected countries abroad.</p></article>
+      <article class="card reveal"><div class="ico"><img src="assets/ic-brush.png" alt="" width="24" height="24"></div><h3>Restocking &amp; Cleaning</h3><p>In Egypt, restocking can be part of your contract. We train your team on restocking and cleaning everywhere.</p></article>
+      <article class="card reveal"><div class="ico"><img src="assets/ic-map.png" alt="" width="24" height="24"></div><h3>Site Consultation</h3><p>Tell us your location type and foot traffic. We recommend the machine, menu and payment method before you buy.</p></article>
+    </div>
+    <div class="accordion">
+      <details><summary>Where is full-service operation available?</summary><p>Scope varies by country; full-service operation is offered in Egypt. The full catalogue ships to all countries, with remote engineering for every machine.</p></details>
+      <details><summary>What warranty do the machines include?</summary><p>Commercial units come with e-payment and a 1-year warranty.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Get in touch</p>
+      <h2 id="h-contact">Let's place a machine where your customers are</h2>
+    </div>
+    <div class="grid">
+      <div class="clist reveal">
+        <a class="citem" href="tel:+201116392600"><span class="ico"><img src="assets/ic-phone.png" alt="" width="24" height="24"></span><span><small>Phone / WhatsApp</small><strong>+20 111 639 2600</strong></span></a>
+        <a class="citem" href="mailto:info@inovara.net"><span class="ico"><img src="assets/ic-mail.png" alt="" width="24" height="24"></span><span><small>Email</small><strong>info@inovara.net</strong></span></a>
+        <a class="citem" href="https://vending.inovara.net" target="_blank" rel="noopener"><span class="ico"><img src="assets/ic-globe.png" alt="" width="24" height="24"></span><span><small>Website</small><strong>vending.inovara.net</strong></span></a>
+        <div class="citem"><span class="ico"><img src="assets/ic-pin.png" alt="" width="24" height="24"></span><span><small>Offices</small><strong>Cairo &nbsp;·&nbsp; Hong Kong</strong></span></div>
+        <div class="citem" style="display:block"><small>Follow @inovaravending</small><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 18px"><a href="https://linkedin.com/company/inovaravending" target="_blank" rel="noopener" style="color:var(--berry);font-weight:700">LinkedIn</a><a href="https://facebook.com/inovaravending" target="_blank" rel="noopener" style="color:var(--berry);font-weight:700">Facebook</a><a href="https://instagram.com/inovaravending" target="_blank" rel="noopener" style="color:var(--berry);font-weight:700">Instagram</a><a href="https://tiktok.com/@inovaravending" target="_blank" rel="noopener" style="color:var(--berry);font-weight:700">TikTok</a></div></div>
+      </div>
+      <form id="quote" class="reveal">
+        <h3>Request a quote</h3>
+        <p>Tell us the model, quantity and destination country. Quotes within 24 hours.</p>
+        <label for="f-model">Model</label>
+        <select id="f-model" required></select>
+        <label for="f-qty">Quantity</label>
+        <input id="f-qty" type="number" min="1" value="1" required>
+        <label for="f-country">Destination country</label>
+        <input id="f-country" type="text" placeholder="e.g. Egypt" required>
+        <label for="f-name">Your name</label>
+        <input id="f-name" type="text" required autocomplete="name">
+        <div class="fbtns">
+          <button class="btn btn-primary" type="submit">Send by email</button>
+          <button class="btn btn-ghost" type="button" id="wa">Send on WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>INOVARA SMART VENDING SOLUTIONS &nbsp;·&nbsp; 1-year warranty &nbsp;·&nbsp; Shipping to all countries</span>
+    <span>Cairo · Hong Kong</span>
+  </div>
+</footer>
+<button id="top" aria-label="Back to top">&uarr;</button>
+
+<script>
+(function(){
+"use strict";
+/* ===== Content (from the presentation) ===== */
+var P=[
+{id:"orange-juice",cat:"Fresh Juice",name:"Fresh Orange Juice Vending Machine",img:"assets/orange-juice.webp",
+ sum:"Fully automatic commercial machine that squeezes and serves fresh orange juice on demand.",
+ feats:["Squeezes and serves fresh juice automatically","Stores up to 300 oranges (50\u201385 mm sizes)","21.6\" Android touchscreen, multilingual interface","Cloud monitoring; low-stock and fault alerts"],
+ stats:[["300","oranges storage capacity"],["5\u201310\u00B0C","cooled storage temperature"]],
+ specs:"Compressor cooling at 5\u201310\u00B0C \u00B7 ambient operation \u221210\u00B0C to 50\u00B0C \u00B7 SDK integration",
+ pay:"Cash, bank cards, e-payment and QR codes, Alipay, WeChat",
+ best:"Malls, universities, hospitals, airports, offices, sports clubs, hotels"},
+{id:"french-fries",cat:"Hot Food",name:"French Fries Vending Machine",img:"assets/french-fries.webp",
+ sum:"Fully automatic machine that stores, fries, seasons and serves hot French fries without staff.",
+ feats:["Stores, fries, seasons and serves hot fries","Starts preparing automatically after payment","Remote monitoring, inventory management, alerts","Wi-Fi and 4G LTE; brandable exterior"],
+ stats:[["120","food boxes storage capacity"],["2","fry baskets working at once"]],
+ specs:"Compressor cooling \u00B7 touchscreen \u00B7 ambient operation \u221210\u00B0C to 50\u00B0C",
+ pay:"Cash, banknotes, coins, bank cards, QR code",
+ best:"Malls, airports, universities, hospitals, cinemas, entertainment centres, hotels, offices"},
+{id:"chilled-pizza",cat:"Pizza",name:"Chilled Pizza Vending Machine",img:"assets/chilled-pizza.webp",
+ sum:"Integrated self-service machine that stores, bakes and delivers hot pizza on demand.",
+ feats:["Stores, bakes and serves hot pizza on demand","Chilled storage at \u22125\u00B0C; bakes in about 2.5\u20133 min","Oven temperature adjustable 200\u00B0C to 250\u00B0C","CE and RoHS certified; semi-outdoor suitable"],
+ stats:[["57","pizzas capacity (6\u201310 in)"],["2\u20133 min","to bake and serve"]],
+ specs:"1630 \u00D7 1140 \u00D7 2100 mm \u00B7 5.8 kW \u00B7 304 stainless steel \u00B7 15.6\" touchscreen + 55\" ad screen",
+ pay:"Banknotes, coins, bank and IC cards, mobile pay, QR; Nayax-compatible",
+ best:"Offices, factories, hospitals, campuses, malls, shops; semi-outdoor sites"},
+{id:"protein-shake",cat:"Protein & Nutrition",name:"Protein Shake Vending Machine",img:"assets/protein-shake.webp",
+ sum:"Fully automatic machine that prepares protein and supplement shakes after payment.",
+ feats:["Prepares shakes automatically after payment","Multiple powder flavours with automatic mixing","Adjustable powder, water and drink temperature","Auto-cleaning programme and self-check"],
+ stats:[["24/7","self-service operation"],["3","drink temperatures: hot, warm, cold"]],
+ specs:"Wi-Fi and 4G LTE \u00B7 cloud management \u00B7 ambient operation \u221210\u00B0C to 50\u00B0C",
+ pay:"E-payment, QR, credit and debit cards; optional cash module",
+ best:"Gyms, fitness centres, universities, hotels, sports clubs, offices"},
+{id:"frozen-pizza",cat:"Pizza",name:"Frozen Pizza Vending Machine",img:"assets/frozen-pizza.webp",
+ sum:"Integrated machine that stores, bakes, boxes and delivers frozen pizza automatically.",
+ feats:["Stores, bakes, boxes and delivers automatically","Chilled storage with adjustable temperature","Anti-burn baking control with 360\u00B0 bake view","Large ad screen and Android ordering screen"],
+ stats:[["72","frozen pizzas capacity"],["7\u201312 in","pizza sizes supported"]],
+ specs:"18 shelves in 3 rows \u00B7 7 kW \u00B7 1630 \u00D7 1140 \u00D7 2100 mm \u00B7 304 stainless steel",
+ pay:"Banknotes, coins, bank and IC cards, mobile pay, QR code",
+ best:"Offices, factories, hospitals, campuses, malls, shops"},
+{id:"custom-pizza",cat:"Pizza",name:"Customizable Pizza Vending Machine",img:"assets/custom-pizza.webp",
+ sum:"Lets customers build their own pizza from several toppings, then bakes it automatically.",
+ feats:["Customers choose from up to 5 topping options","Chilled pizza storage with automatic baking","Automatic oven cleaning","Multilingual interface with cloud monitoring"],
+ stats:[["5","topping options per pizza"],["\u22125\u20135\u00B0C","adjustable storage temperature"]],
+ specs:"1630 \u00D7 1140 \u00D7 2100 mm \u00B7 5.8 kW \u00B7 304 stainless steel \u00B7 15.6\" touchscreen",
+ pay:"Banknotes, coins, bank and IC cards, mobile payment",
+ best:"Offices, factories, hospitals, campuses, malls, shops"},
+{id:"hot-coffee",cat:"Coffee",name:"Hot Coffee Vending Machine",img:"assets/hot-coffee.webp",
+ sum:"Smart self-service coffee machine that prepares drinks automatically, with many customisation options.",
+ feats:["Smart self-service machine for hot drinks","Separate hot and cold preparation settings","Built-in chilled water unit (3 L tank, 3\u00B0C)","Meets European and US certification standards"],
+ stats:[["20+","flavour options"],["32\"","ultra-HD touchscreen"]],
+ specs:"Android 11 \u00B7 4G, Wi-Fi, RJ45 \u00B7 220 V \u00B115%, 50 Hz \u00B7 cooling 2\u201320\u00B0C",
+ pay:"Mobile payments: WeChat Pay, Alipay, UnionPay QuickPass and others",
+ best:"Offices, factories, hospitals, campuses, malls, shops"},
+{id:"fresh-ground-coffee",cat:"Coffee",name:"Hot & Cold Fresh-Ground Coffee Vending Machine",img:"assets/fresh-ground-coffee.webp",
+ sum:"Smart coffee machine that prepares fresh-ground coffee plus a range of hot and cold drinks.",
+ feats:["Brews fresh-ground coffee","Hot and cold drinks with independent settings","Built-in chilled water unit (3 L tank, 3\u00B0C)","Network connected; mobile-payment ready"],
+ stats:[["20+","customisable flavour options"],["32\"","ultra-HD touchscreen"]],
+ specs:"Android 11 \u00B7 4G, Wi-Fi, RJ45 \u00B7 220 V \u00B115%, 50 Hz \u00B7 cooling 2\u201320\u00B0C",
+ pay:"Mobile payments: WeChat Pay, Alipay, UnionPay QuickPass and others",
+ best:"Offices, factories, hospitals, campuses, malls, shops"},
+{id:"cotton-candy",cat:"Confectionery",name:"Cotton Candy Vending Machine",img:"assets/cotton-candy.webp",
+ sum:"Fully automatic cotton candy machine with a robotic arm and a large touchscreen.",
+ feats:["Robotic arm prepares and serves automatically","36 shapes and 4 flavours, using regular sugar","About 8 kg of sugar for roughly 300 pieces","21.5\" touchscreen; multilingual; Android"],
+ stats:[["36","cotton candy shapes"],["~45 sec","production time per piece"]],
+ specs:"700\u20132,500 W \u00B7 operating range 8\u201392\u00B0C \u00B7 customisable machine colour",
+ pay:"Cash payment; bank-card payment can be added",
+ best:"Self-service, high-traffic commercial sites"},
+{id:"popcorn",cat:"Snacks",name:"Popcorn Vending Machine",img:"assets/popcorn.webp",
+ sum:"Self-service popcorn vending machine with an eye-catching popcorn-themed exterior.",
+ feats:["Commercial self-service machine","Electronic payment; options vary by model","Full catalogue shipped to any country; installation and care in Egypt","Specifications confirmed in your written quote"],
+ stats:[["1 year","warranty on commercial units"],["24 h","quote turnaround"]],
+ specs:"Full specifications provided on request",
+ pay:"Electronic payment is core; options vary by model",
+ best:"Share your site type and foot traffic and we recommend the right setup"},
+{id:"frozen-yogurt",cat:"Frozen Desserts",name:"Frozen Yogurt Vending Machine",img:"assets/frozen-yogurt.webp",
+ sum:"Self-service frozen yogurt vending machine with a touchscreen display and a front dispensing window.",
+ feats:["Commercial self-service machine","Electronic payment; options vary by model","Full catalogue shipped to any country; installation and care in Egypt","Specifications confirmed in your written quote"],
+ stats:[["1 year","warranty on commercial units"],["24 h","quote turnaround"]],
+ specs:"Full specifications provided on request",
+ pay:"Electronic payment is core; options vary by model",
+ best:"Share your site type and foot traffic and we recommend the right setup"}
+];
+var $=function(s,r){return (r||document).querySelector(s)};
+var esc=function(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")};
+var pad=function(n){return (n<10?"0":"")+n};
+
+/* ===== Render ===== */
+$("#tiles").innerHTML=P.map(function(p,i){return '<a href="#'+p.id+'" aria-label="Machine '+(i+1)+': '+esc(p.name)+'">'+pad(i+1)+'<small>'+esc(p.cat.split(" ")[0])+'</small></a>'}).join("");
+$("#rgrid").innerHTML=P.map(function(p,i){return '<a class="rcard reveal" href="#'+p.id+'" data-cat="'+esc(p.cat)+'"><img src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy" width="84" height="84"><span><span class="cat"><span class="n">'+(i+1)+'</span>'+esc(p.cat)+'</span><strong>'+esc(p.name.replace(" Vending Machine",""))+'</strong></span></a>'}).join("");
+$("#prods").innerHTML=P.map(function(p,i){return '<article class="prod" id="'+p.id+'" data-cat="'+esc(p.cat)+'" aria-labelledby="t-'+p.id+'">'+
+ '<div class="shot reveal"><img src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy"></div>'+
+ '<div class="reveal"><p class="meta">Machine '+pad(i+1)+' of 11 &nbsp;\u00B7&nbsp; '+esc(p.cat)+'</p><h3 id="t-'+p.id+'">'+esc(p.name)+'</h3><p class="sum">'+esc(p.sum)+'</p>'+
+ '<div class="box"><h4>KEY FEATURES</h4><ul>'+p.feats.map(function(f){return '<li>'+esc(f)+'</li>'}).join("")+'</ul></div>'+
+ '<div class="stats">'+p.stats.map(function(s){return '<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>'}).join("")+'</div>'+
+ '<dl class="rows"><div class="row"><dt>Specs</dt><dd>'+esc(p.specs)+'</dd></div><div class="row"><dt>Payment</dt><dd>'+esc(p.pay)+'</dd></div><div class="row"><dt>Best for</dt><dd>'+esc(p.best)+'</dd></div></dl>'+
+ '<p style="margin-top:20px"><a class="btn btn-primary" href="#contact" data-quote="'+p.id+'">Request a quote</a></p></div></article>'}).join("");
+$("#f-model").innerHTML=P.map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+'</option>'}).join("");
+
+/* ===== Category filter ===== */
+var cats=["All"].concat(P.map(function(p){return p.cat}).filter(function(c,i,a){return a.indexOf(c)===i}));
+var chips=$("#chips");
+chips.innerHTML=cats.map(function(c,i){return '<button type="button" class="chip" aria-pressed="'+(i===0)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("");
+chips.addEventListener("click",function(e){
+  var b=e.target.closest(".chip"); if(!b) return;
+  var c=b.getAttribute("data-c"), n=0;
+  chips.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+  document.querySelectorAll(".rcard,.prod").forEach(function(el){
+    var show=c==="All"||el.getAttribute("data-cat")===c; el.hidden=!show;
+    if(show&&el.classList.contains("rcard")) n++;
+  });
+  $("#count").textContent=n+" machine"+(n===1?"":"s")+" shown";
+});
+
+/* ===== Header, mobile menu, back-to-top ===== */
+var hdr=$("#hdr"),burger=$("#burger"),menu=$("#menu"),topBtn=$("#top");
+function setMenu(o){menu.classList.toggle("open",o);burger.setAttribute("aria-expanded",o)}
+burger.addEventListener("click",function(){setMenu(!menu.classList.contains("open"))});
+menu.addEventListener("click",function(e){if(e.target.tagName==="A")setMenu(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")setMenu(false)});
+function onScroll(){var y=window.scrollY;hdr.classList.toggle("solid",y>40);topBtn.classList.toggle("show",y>700)}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+topBtn.addEventListener("click",function(){window.scrollTo({top:0})});
+
+/* ===== Active nav link ===== */
+var links=[].slice.call(document.querySelectorAll(".nav a.l"));
+if("IntersectionObserver" in window){
+  var spy=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id)})}
+  })},{rootMargin:"-45% 0px -50% 0px"});
+  ["about","range","machines","services","contact"].forEach(function(id){spy.observe(document.getElementById(id))});
+  /* scroll reveal */
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+}else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ===== Quote form: pre-select a model, send via email or WhatsApp ===== */
+document.addEventListener("click",function(e){
+  var a=e.target.closest("[data-quote]");
+  if(a){$("#f-model").value=a.getAttribute("data-quote")}
+});
+function body(){
+  var m=$("#f-model");
+  return "Hello INOVARA team,\n\nI would like a quote.\nModel: "+m.options[m.selectedIndex].text+"\nQuantity: "+$("#f-qty").value+"\nDestination country: "+$("#f-country").value+"\n\nName: "+$("#f-name").value;
+}
+$("#quote").addEventListener("submit",function(e){
+  e.preventDefault();
+  location.href="mailto:info@inovara.net?subject="+encodeURIComponent("Quote request")+"&body="+encodeURIComponent(body());
+});
+$("#wa").addEventListener("click",function(){
+  if(!$("#quote").reportValidity())return;
+  window.open("https://wa.me/201116392600?text="+encodeURIComponent(body()),"_blank","noopener");
+});
+})();
+</script>
+</body>
+</html>
